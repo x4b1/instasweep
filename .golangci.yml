@@ -1,0 +1,59 @@
+version: "2"
+linters:
+  enable:
+    - bodyclose
+    - copyloopvar
+    - depguard
+    - errname
+    - errorlint
+    - gocritic
+    - misspell
+    - modernize
+    - nilerr
+    - noctx
+    - revive
+    - unconvert
+    - unparam
+    - usestdlibvars
+    - usetesting
+  settings:
+    # The dependency rules of CONTRIBUTING.md.
+    depguard:
+      rules:
+        foundations:
+          files:
+            - "**/internal/instagram/**"
+            - "**/internal/selection/**"
+            - "**/internal/job/**"
+            - "**/internal/browser/**"
+          deny:
+            - pkg: github.com/x4b1/instasweep
+              desc: foundation packages import nothing from this module
+        features:
+          files:
+            - "**/internal/chats/**"
+            - "**/internal/posts/**"
+            - "**/internal/follows/**"
+            - "**/internal/collections/**"
+            - "!$test"
+          deny:
+            - pkg: github.com/x4b1/instasweep/internal/chats
+              desc: features do not import each other
+            - pkg: github.com/x4b1/instasweep/internal/posts
+              desc: features do not import each other
+            - pkg: github.com/x4b1/instasweep/internal/follows
+              desc: features do not import each other
+            - pkg: github.com/x4b1/instasweep/internal/collections
+              desc: features do not import each other
+            - pkg: github.com/x4b1/instasweep/internal/server
+              desc: features do not know about HTTP
+            - pkg: net/http
+              desc: features do not know about HTTP
+formatters:
+  enable:
+    - gofmt
+    - goimports
+  settings:
+    goimports:
+      local-prefixes:
+        - github.com/x4b1/instasweep
