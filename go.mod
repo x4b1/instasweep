@@ -10,7 +10,7 @@ require (
 
 require github.com/go-json-experiment/json v0.0.0-20260213210345-44df1a37e875 // indirect
 
-require github.com/lmittmann/tint v1.1.2
+require github.com/lmittmann/tint v1.2.1
 
 // node_modules can contain Go files.
 ignore ./web/node_modules
