@@ -3,7 +3,7 @@ module github.com/x4b1/instasweep
 go 1.26
 
 require (
-	github.com/chromedp/cdproto v0.161.4
+	github.com/chromedp/cdproto v0.162.5
 	github.com/chromedp/chromedp v0.24.8
 	golang.org/x/sync v0.19.0
 )
